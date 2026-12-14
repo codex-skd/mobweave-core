@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "mobweave_core_multimob_monster",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["mobweave_core:multimob_monster", 35, false, false, 128]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "mobweave_core_multimob_passive",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["mobweave_core:multimob_passive", 10, false, false, 128]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "mobweave_core_multimob_water",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["mobweave_core:multimob_water", 10, false, false, 128]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "mobweave_core_multimob_lava",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["mobweave_core:multimob_lava", 5, false, false, 128]
+    }
+  ]
+}
