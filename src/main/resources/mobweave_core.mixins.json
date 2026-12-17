@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.skd.mobweavecore.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobCategoryMixin",
+    "MobDespawnMixin",
+    "MobAccessorMixin"
+  ],
+  "client": [
+    "MinecraftAccessorMixin",
+    "SpriteContentsAccessorMixin",
+    "ParticleAccessorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
