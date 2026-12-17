@@ -1,0 +1,56 @@
+// Port of Multi Mob Core by Daveyx0 (CC BY-NC 3.0). The original work has been modified (ported to Minecraft Forge 26.1.2).
+package com.skd.mobweavecore.entity.ai;
+
+import java.util.EnumSet;
+
+import com.skd.mobweavecore.common.capabilities.ITameableEntity;
+
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.Goal;
+
+/**
+ * Makes a tameable creature attack whatever its owner last attacked, using the tameable API.
+ * Ported from {@code EntityAITameableOwnerHurtTarget}.
+ */
+public class TameableOwnerHurtTargetGoal extends CustomTargetGoal {
+    private final Mob tamed;
+    private LivingEntity attacker;
+    private int timestamp;
+
+    public TameableOwnerHurtTargetGoal(Mob tameableEntity) {
+        super(tameableEntity, false);
+        this.tamed = tameableEntity;
+        this.setFlags(EnumSet.of(Goal.Flag.TARGET));
+    }
+
+    @Override
+    public boolean canUse() {
+        if (!(this.tamed instanceof ITameableEntity tameable)) {
+            return false;
+        }
+
+        LivingEntity owner = tameable.getOwner(this.tamed);
+
+        if (owner == null) {
+            return false;
+        }
+
+        this.attacker = owner.getLastHurtMob();
+        int i = owner.getLastHurtMobTimestamp();
+        return i != this.timestamp && this.isSuitableTarget(this.attacker, false);
+    }
+
+    @Override
+    public void start() {
+        this.mob.setTarget(this.attacker);
+        ITameableEntity tameable = this.tamed instanceof ITameableEntity t ? t : null;
+        LivingEntity owner = tameable != null ? tameable.getOwner(this.tamed) : null;
+
+        if (owner != null) {
+            this.timestamp = owner.getLastHurtMobTimestamp();
+        }
+
+        super.start();
+    }
+}
