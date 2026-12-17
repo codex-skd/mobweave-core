@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "mobweave_core",
+	"version": "${version}",
+	"name": "Mobweave Core",
+	"description": "A base library of creature classes, AI goals, taming, variants and spawning for mob mods. A port of Multi Mob Core by Daveyx0 (CC BY-NC 3.0); the original work has been modified. Does nothing on its own.",
+	"authors": [
+		"Stalking Dragons"
+	],
+	"contributors": [
+		"Daveyx0 (original Multi Mob Core)"
+	],
+	"contact": {
+		"sources": "https://github.com/codex-skd/mobweave-core"
+	},
+	"license": "CC-BY-NC-3.0",
+	"icon": "icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.skd.mobweavecore.MobweaveCore"
+		],
+		"client": [
+			"com.skd.mobweavecore.client.MobweaveCoreClient"
+		]
+	},
+	"mixins": [
+		"mobweave_core.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
